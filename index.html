@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crusty Bread Inc. | TrixyKate</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ОБЪЕДИНЕННЫЙ БЛОК: ФОТО + ШАПКА + ТЕКСТ -->
+    <div class="header-hero-wrapper">
+        <div class="hero-bg-image"></div>
+
+        <header>
+            <nav class="header-right">
+                <ul>
+                    <li><a href="#about">ОБО МНЕ</a></li>
+                    <li><a href="#contact">КОНТАКТЫ</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section id="hero">
+            <div class="hero-container">
+                <div class="hero-text-block">
+                    <h1 class="hero-title">Crusty Bread Inc.</h1>
+                    <p class="hero-slogan">Trust the crust. Bread the rest</p>
+                    <p class="hero-description">
+                        Здесь хроники закваски, рецепты ремесленного хлеба и эксперименты, которые я провожу на своей кухне.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ГЛАВНАЯ СТРАНИЦА -->
+    <main id="main-page">
+        
+  <!-- Секция с рецептами -->
+     <section id="recipes">
+        <div class="recipes-grid">
+
+            <!-- РЕЦЕПТ 1: ХЛЕБ -->
+            <article class="recipe-card" onclick="this.classList.toggle('open')">
+                <div class="recipe-header">
+                    <div class="image-container">
+                        <img src="images/brown_bread.PNG" alt="Хлеб" class="recipe-main-img transparent-img">
+                    </div>
+                    <div class="recipe-info">
+                        <h3 class="recipe-title-text">Пшеничный хлеб с ржаным солодом</h3>
+                        <p class="recipe-short-desc">Ароматный, с хрустящей корочкой, вкусом шоколада и кофе.</p>
+                    </div>
+                </div>
+                
+                <span class="toggle-icon">+</span>
+
+                <div class="recipe-body">
+                    <div class="recipe-content">
+                        <h4>Ингредиенты</h4>
+                        <ul>
+                            <li>Закваска 1:1:1: 150 г</li>
+                            <li>Мука: 350–400 г, Солод: 35 г</li>
+                            <li>Кипяток: 100 мл, Вода: 150 мл</li>
+                            <li>Соль: 10 г, Сахар: 15 г</li>
+                        </ul>
+                        <p><em>Солод завариваем кипятком на 30 минут.</em></p>
+                        <h4>Пошаговый процесс</h4>
+                        <ol>
+                            <li><strong>Заварка.</strong> Смешайте солод, муку и кипяток.</li>
+                            <li><strong>Замес.</strong> Смешайте всё, вымешивайте 5–7 минут.</li>
+                            <li><strong>Брожение.</strong> В тепле на 2–3 часа со складываниями.</li>
+                            <li><strong>Расстойка.</strong> В холодильник на ночь.</li>
+                            <li><strong>Выпечка.</strong> 230°C с паром 10 мин, затем 200°C 30–35 мин.</li>
+                        </ol>
+                        <div class="recipe-gallery">
+                            <img src="images/rjanoe_testo.jpeg" alt="Тесто" class="clickable-img">
+                            <img src="images/rjanoi_razrez.jpeg" alt="Разрез" class="clickable-img">
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- РЕЦЕПТ 2: ПИРОЖКИ -->
+            <article class="recipe-card" onclick="this.classList.toggle('open')">
+                <div class="recipe-header">
+                    <div class="image-container">
+                        <img src="images/pirojoki.jpeg" alt="Пирожки" class="recipe-main-img transparent-img">
+                    </div>
+                    <div class="recipe-info">
+                        <h3 class="recipe-title-text">Пирожки пряженцы с картофелем</h3>
+                        <p class="recipe-short-desc">Нежнейше хрустящее тесто с картофель и свежемолотым черным перцем.</p>
+                    </div>
+                </div>
+                
+                <span class="toggle-icon">+</span>
+
+                <div class="recipe-body">
+                    <div class="recipe-content">
+                        <h4>Ингредиенты</h4>
+                        <ul>
+                            <li>Закваска: 200 г, Мука: 350–400 г</li>
+                            <li>Молоко: 150 мл, Яйцо: 1 шт.</li>
+                            <li>Сахар: 30 г, Соль: 10 г</li>
+                            <li>Масло: 50 г, Сметана: 40 г</li>
+                            <li>Пюре: 400–500 г, лук, перец</li>
+                        </ul>
+                        <h4>Процесс</h4>
+                        <ol>
+                            <li><strong>Замес.</strong> Смешайте всё, вмешайте масло в конце.</li>
+                            <li><strong>Брожение.</strong> 3 складывания по 30 мин, 1.5–2 часа в тепле.</li>
+                            <li><strong>Формовка.</strong> Шарики по 90 г, растянуть, положить начинку, защипать.</li>
+                            <li><strong>Жарка.</strong> В масле 170–180°C по 2–3 мин с каждой стороны.</li>
+                        </ol>
+                        <div class="recipe-gallery">
+                            <img src="images/testo_do_rast.jpeg" alt="Тесто" class="clickable-img">
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- РЕЦЕПТ 3: ПАСТА -->
+            <article class="recipe-card" onclick="this.classList.toggle('open')">
+                <div class="recipe-header">
+                    <div class="image-container">
+                        <img src="images/pasta_2.jpeg" alt="Паста" class="recipe-main-img">
+                    </div>
+                    <div class="recipe-info">
+                        <h3 class="recipe-title-text">Паста</h3>
+                        <p class="recipe-short-desc">Классическая формула идеального теста.</p>
+                    </div>
+                </div>
+                
+                <span class="toggle-icon">+</span>
+
+                <div class="recipe-body">
+                    <div class="recipe-content">
+                        <h4>Ингредиенты</h4>
+                        <ul>
+                            <li>100 г муки + 1 яйцо (на 1 чел.)</li>
+                            <li>4 яйца СО + 400 г муки</li>
+                        </ul>
+                        <p>Пасту делим на две порции: одну сушим и замораживаем, вторую готовим.</p>
+                        <p><strong>Варить 3 минуты.</strong></p>
+                        <div class="recipe-gallery">
+                            <img src="images/pasta_1.jpeg" alt="Паста" class="clickable-img">
+                            <img src="images/pasta_3.jpeg" alt="Паста" class="clickable-img">
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+           <!-- РЕЦЕПТ 4: ХЛЕБ НА ТОМАТНОМ ПИВЕ -->
+            <article class="recipe-card" onclick="this.classList.toggle('open')">
+                <div class="recipe-header">
+                    <div class="image-container">
+                        <img src="images/red_bread.jpeg" alt="Хлеб на томатном пиве" class="recipe-main-img transparent-img">
+                    </div>
+                    <div class="recipe-info">
+                        <h3 class="recipe-title-text">Хлеб на томатном пиве</h3>
+                        <p class="recipe-short-desc">Экспериментальный хлеб с домашним кетчупом и пивом. Очень вкусно!</p>
+                    </div>
+                </div>
+                
+                <span class="toggle-icon">+</span>
+
+                <div class="recipe-body">
+                    <div class="recipe-content">
+                        <h4>Ингредиенты</h4>
+                        <ul>
+                            <li>225 мл томатного пива (теплое, без газа)</li>
+                            <li>2 ст. ложки домашнего кетчупа (или 1 ст. ложка томатной пасты)</li>
+                            <li>150 мл закваски 1:1:1 (на пике)</li>
+                            <li>~ 13 г соли</li>
+                            <li>1 кубик льда</li>
+                        </ul>
+
+                        <h4>Процесс</h4>
+                        <ol>
+                            <li><strong>Подготовка.</strong> Закваска должна быть на пике. Пиво должно быть теплое и без газа.</li>
+                            <li><strong>Смешивание.</strong> Перелить пиво в миску. Добавить пасту, соль, закваску и муку.</li>
+                            <li><strong>Отдых.</strong> Оставить на 30 минут. Руки смочить водой перед работой с тестом!</li>
+                            <li><strong>Складывания.</strong> 2 складывания и 2 растяжения каждые 30 минут.</li>
+                            <li><strong>Подъем.</strong> Оставить на 40–60 минут.</li>
+                            <li><strong>Формовка.</strong> Сформировать батард, переложить на салфетку. Оставить в тепле на 30 минут, затем убрать в холодильник на 10–12 часов.</li>
+                            <li><strong>Выпечка.</strong> Разогреть печку до 250–270°C с посудой. Выложить хлеб на пергамент, положить лед сбоку, закрыть крышкой. Выпекать 15 минут.</li>
+                            <li><strong>Финал.</strong> Убавить до 220–230°C, снять крышку и выпекать еще 20 минут.</li>
+                        </ol>
+
+                        <div class="recipe-gallery">
+                        <img src="images/red_razrez.jpeg" alt="Разрез хлеба" class="clickable-img">
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+    <!-- Обо мне -->
+    <section id="about">
+        <h2 class="about-title">Обо мне</h2>
+        <p class="about-desc">Привет! Я обожаю готовить и делиться рецептами. Здесь я собираю блюда, которые проверены моей семьёй и друзьями.</p>
+        
+        <div id="contact" class="contact-links">
+            <a href="mailto:trixypixie30@gmail.com">trixypixie30@gmail.com</a>
+            
+        </div>
+    </section>
+ <footer>
+    © 2025 Crusty Bread Inc. by TrixyKate.
+</footer>
+    <script src="script.js"></script>
+</body>
+</html>

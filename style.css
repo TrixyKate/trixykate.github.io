@@ -1,0 +1,395 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    /* Убрали fon.jpeg, оставили только теплый песочный цвет */
+    background-color: #f8f6f0; 
+    color: #2b2b2b; 
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- ОБЪЕДИНЕННЫЙ БЛОК (ШАПКА + HERO) --- */
+.header-hero-wrapper {
+    position: relative;
+    min-height: 100vh;
+    background-color: #f8f6f0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: -1px; /* Убирает микро-зазор */
+}
+
+.hero-bg-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 75%;
+    height: 115%;
+    background-image: url('images/brown_bread.PNG');
+    background-size: cover;
+    background-position: center left;
+    z-index: 1;
+    
+    /* Маска */
+    -webkit-mask-image: 
+        linear-gradient(to right, transparent 0%, black 40%),
+        linear-gradient(to bottom, black 50%, transparent 85%); 
+    
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    
+    mask-image: 
+        linear-gradient(to right, transparent 0%, black 40%),
+        linear-gradient(to bottom, black 50%, transparent 85%);
+}
+
+/* --- ШАПКА --- */
+header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 35px 50px; 
+    width: 97%;
+}
+
+.header-right ul {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.header-right a {
+    text-decoration: none;
+    color: #2b2b2b;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.header-right a:hover {
+    color: #7d8b6c;
+}
+
+/* --- ГЛАВНЫЙ ЭКРАН (ТЕКСТ) --- */
+#hero {
+    position: relative;
+    z-index: 2;
+    flex-grow: 1;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    width: 40%;
+    padding: 0 50px;
+}
+
+.hero-container {
+    width: 100%;
+    max-width: 800px; 
+    text-align: center; 
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif; 
+    font-size: 4.2em;
+    font-weight: 400;
+    line-height: 1;
+    color: #2b2b2b;
+    margin-bottom: 20px;
+    white-space: nowrap;
+}
+
+.hero-slogan {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8em;
+    font-style: italic;
+    color: #7d8b6c;
+    margin-bottom: 30px;
+}
+
+.hero-description {
+    font-size: 0.9em;
+    color: #4a3422;
+    margin: 0 auto 40px auto; 
+    max-width: 450px; 
+    line-height: 1.8;
+}
+
+/* --- СЕКЦИЯ С РЕЦЕПТАМИ --- */
+#recipes {
+    max-width: 1400px;
+    margin: 0 auto;
+    /* 1. Опускаем секцию с рецептами (добавили отступ сверху) */
+    padding: 100px 20px 60px 20px; 
+}
+
+/* --- СЕТКА РЕЦЕПТОВ --- */
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+/* --- КАРТОЧКА --- */
+.recipe-card {
+    background: #f4eee8;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    position: relative;
+    margin-top: 60px; /* Отступ для картинки */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer; /* Чтобы было понятно, что на карточку можно нажать */
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* Шапка карточки */
+.recipe-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px 25px 20px;
+    position: relative;
+}
+
+/* 2. Картинка - квадратная с плавными углами и легким размытием */
+.image-container {
+    width: 180px;
+    height: 180px;
+    border-radius: 20px;
+    margin-top: -60px; 
+    margin-bottom: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
+    overflow: hidden;
+    background: transparent;
+    
+    /* Легкое размытие краев (маска) */
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+    mask-image: radial-gradient(circle, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+}
+
+.recipe-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.recipe-title-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #3b2313;
+    margin-bottom: 5px;
+    line-height: 1.2;
+}
+
+.recipe-short-desc {
+    font-size: 0.85em;
+    color: #777;
+    line-height: 1.4;
+}
+
+/* Плюсик */
+.toggle-icon {
+    position: absolute;
+    bottom: 9px;
+    right: 20px;
+    width: 35px;
+    height: 35px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    color: #b87a40;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.4s ease, background 0.3s;
+    z-index: 10;
+}
+
+.recipe-card.open .toggle-icon {
+    transform: rotate(45deg);
+    background: #f0e6d2;
+}
+
+/* 3. Тело рецепта (раскрывается вниз) */
+.recipe-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s ease-in-out, padding 0.3s ease;
+    padding: 0 20px;
+    background: #faf8f5;
+    border-radius: 0 0 20px 20px;
+}
+
+.recipe-card.open .recipe-body {
+    max-height: 3000px;
+    padding: 20px;
+    border-top: 1px dashed #dcdcdc;
+}
+
+.recipe-content { font-size: 0.95em; }
+
+.recipe-content h4 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #3b2313;
+    margin: 15px 0 5px;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.recipe-content ul,
+.recipe-content ol {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.recipe-content li { margin-bottom: 5px; }
+
+/* --- ГАЛЕРЕЯ ВНУТРИ РЕЦЕПТА --- */
+.recipe-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #dcdcdc;
+}
+
+.recipe-gallery img {
+    width: calc(50% - 5px);
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* --- ЛАЙТБОКС --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 85%;
+    border-radius: 5px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.2);
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+.lightbox.show .lightbox-content { transform: scale(1); }
+
+.close-lightbox {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    color: #fff;
+    font-size: 50px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-lightbox:hover { color: #b87a40; }
+/* --- СЕКЦИЯ ОБО МНЕ И КОНТАКТЫ --- */
+#about {
+    max-width: 800px;
+    margin: 0 auto;
+    /* Опускаем секцию сильно вниз и центрируем */
+    padding: 150px 20px 100px 20px; 
+    text-align: center;
+}
+
+/* Заголовок "Обо мне" - как Crusty Bread Inc., но меньше */
+.about-title {
+    font-family: 'Playfair Display', serif; 
+    font-size: 2.8em;
+    font-weight: 400;
+    color: #2b2b2b;
+    margin-bottom: 15px;
+    line-height: 1.1;
+}
+
+/* Текст под заголовком - как слоган (курсив, оливковый цвет) */
+.about-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6em;
+    font-style: italic;
+    color: #7d8b6c; /* Оливковый акцент */
+    line-height: 1.4;
+    margin-bottom: 40px;
+}
+
+/* Контакты */
+.contact-links {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95em;
+    letter-spacing: 1px;
+}
+
+.contact-links a {
+    color: #4a3422; /* Темно-коричневый */
+    text-decoration: none;
+    transition: color 0.3s;
+    font-weight: 500;
+}
+
+.contact-links a:hover {
+    color: #7d8b6c;
+}
+
+.contact-links .separator {
+    margin: 0 15px;
+    color: #ccc;
+}
+/* --- ПОДВАЛ (Копирайт) --- */
+footer {
+    text-align: center; /* Выравнивание по центру */
+    padding: 20px 20px 40px 20px; /* Поднимает текст вверх от нижнего края */
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85em;
+    color: #888;
+    letter-spacing: 1px;
+}
+/* --- АДАПТИВ --- */
+@media (max-width: 1100px) {
+    .recipes-grid { grid-template-columns: repeat(2, 1fr); }
+    #hero { width: 100%; padding: 0 20px; text-align: center; }
+}
+
+@media (max-width: 600px) {
+    .recipes-grid { grid-template-columns: 1fr; }
+    .recipe-card { margin-top: 60px; }
+}
